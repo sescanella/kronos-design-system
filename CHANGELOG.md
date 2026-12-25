@@ -12,7 +12,8 @@ Sistema de versionado: semver (`MAJOR.MINOR.PATCH`).
 
 ### Cambiado
 - **La skill `/rediseño`** (Linear 5IN-1142) construye la opción recomendada y la deja en la lista final, en vez de
-  esperar confirmación; pregunta solo si cambia una pieza del kit. Sus rutas llevan `.design-system/`, como se ven
+  esperar confirmación. Pregunta antes solo si cambia una pieza del kit, si hace falta una dependencia npm, si falta un
+  archivo del design system o si lo pedido contradice `anti-patterns.md`. `DESIGN.md` §10 dice lo mismo. Sus rutas llevan `.design-system/`, como se ven
   desde kronos-web. Ya no deriva a `frontend-design`, que se archivó.
 - **zeus-v2:** su `kronos-mining-design` pasa a ser un puntero a `DESIGN.md`, con logos y fuentes.
 

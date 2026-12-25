@@ -16,7 +16,8 @@ Skill constrainer, no creativo. Replica el sistema ya definido: el kit del está
 - `modernizar la sección Y`
 - `alinea este componente al sistema`
 
-**NO disparar si:** es una corrección de bug visual puntual (padding, typo).
+**NO disparar si:** es una corrección de bug visual puntual (padding, typo), o el usuario quiere algo nuevo con una
+estética distinta a la del sistema.
 
 ## Lectura obligatoria
 
@@ -59,7 +60,8 @@ parecida: el home y `/contacto` son las más completas. Si ninguna se parece, us
 Elige una etiqueta contextual para cada sección.
 
 **2. Decidir.** Construye la recomendada y déjala en la lista final, con su razón en una línea, para que el usuario
-la apruebe o la cambie. Pregunta solo si cambia una pieza del kit (ver "Edge cases").
+la apruebe o la cambie. Pregunta antes solo si cambia una pieza del kit, si hace falta una dependencia npm, si falta un
+archivo del design system, o si lo pedido contradice `anti-patterns.md` (cita la regla y propón la alternativa).
 
 **3. Implementar + auditar.** Arma con las piezas del kit; no dupliques su CSS. El movimiento sale solo de los
 7 patrones con sus fichas. Todo color sale de `@theme` o de las fichas de grises. Ejecuta la checklist, corre

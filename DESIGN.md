@@ -205,7 +205,7 @@ Ver `design/anti-patterns.md` para la lista completa. Los más críticos:
 
 ## 10. Workflow para modificaciones
 
-**Para cualquier trabajo de UI, invoca el skill `/rediseño`.** Vive en `.claude/skills/rediseño/SKILL.md` y define el flujo obligatorio de lectura, propuesta, implementación y auditoría.
+**Para cualquier trabajo de UI, invoca el skill `/rediseño`.** Vive en `.claude/skills/rediseño/SKILL.md` y define el flujo obligatorio: diagnosticar, decidir, e implementar y auditar. Construye la opción recomendada y la deja en la lista final para que el usuario la apruebe o la cambie; no espera un OK antes de implementar, salvo en las excepciones que la skill nombra.
 
 Reglas transversales que el skill hace cumplir:
 
