@@ -8,6 +8,16 @@ Sistema de versionado: semver (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.2.1] — 2026-12-25
+
+### Cambiado
+- **La skill `/rediseño`** (Linear 5IN-1142) construye la opción recomendada y la deja en la lista final, en vez de
+  esperar confirmación; pregunta solo si cambia una pieza del kit. Sus rutas llevan `.design-system/`, como se ven
+  desde kronos-web. Ya no deriva a `frontend-design`, que se archivó.
+- **zeus-v2:** su `kronos-mining-design` pasa a ser un puntero a `DESIGN.md`, con logos y fuentes.
+
+---
+
 ## [0.2.0] — 2026-11-20
 
 El estándar de noviembre de kronos-web pasa al design system (Linear 5IN-824, padre 5IN-823). Desde esta
