@@ -1,12 +1,12 @@
 ---
 name: rediseño
-description: Rediseña páginas y componentes de Kronos Mining con el kit del estándar (ESTANDAR.md + estandar.css + PageHero + CTASection) y los 7 patrones de movimiento del design system. Úsalo cuando el usuario pida "rediseñar X", "aplicar el estilo del home a Y", "alinear al design system", "modernizar" o "consistente con el diseño". A diferencia de `frontend-design` (libertad creativa), constraine a lo ya definido en el repo.
+description: Rediseña páginas y componentes de Kronos Mining con el kit del estándar (ESTANDAR.md + estandar.css + PageHero + CTASection) y los 7 patrones de movimiento del design system. Úsalo cuando el usuario pida "rediseñar X", "aplicar el estilo del home a Y", "alinear al design system", "modernizar" o "consistente con el diseño". No inventa estética: trabaja solo con lo ya definido en el repo.
 ---
 
 Skill constrainer, no creativo. Replica el sistema ya definido: el kit del estándar de kronos-web
 (`src/styles/ESTANDAR.md`, `src/styles/estandar.css`, `PageHero.astro`, `CTASection.astro`,
 `PageTransition.astro`), los componentes y clases globales (`TechLabel`, `BlueprintGrid`, `.btn-kronos-*`) y los
-7 patrones de movimiento de `design/animations.md`. Prohíbe improvisar estética o movimiento nuevos.
+7 patrones de movimiento de `.design-system/design/animations.md`. Prohíbe improvisar estética o movimiento nuevos.
 
 ## Cuándo usar
 
@@ -16,14 +16,17 @@ Skill constrainer, no creativo. Replica el sistema ya definido: el kit del está
 - `modernizar la sección Y`
 - `alinea este componente al sistema`
 
-**NO disparar si:** el usuario pide crear algo nuevo con estética distinta (usar `frontend-design`) o es una
-corrección de bug visual puntual (padding, typo).
+**NO disparar si:** es una corrección de bug visual puntual (padding, typo), o el usuario quiere algo nuevo con una
+estética distinta a la del sistema.
 
 ## Lectura obligatoria
 
+Las rutas son desde kronos-web, donde el design system vive en `.design-system/`. Dentro del repo
+kronos-design-system van sin ese prefijo, y `src/...` está en kronos-web.
+
 **Siempre (4):**
 1. `src/styles/ESTANDAR.md`: las reglas, con su sección "Piezas" y "Movimiento".
-2. `DESIGN.md`.
+2. `.design-system/DESIGN.md`.
 3. `src/styles/estandar.css`: las clases `k-*` y las fichas.
 4. El archivo target.
 
@@ -40,12 +43,12 @@ corrección de bug visual puntual (padding, typo).
 parecida: el home y `/contacto` son las más completas. Si ninguna se parece, usar solo el kit.
 
 **Bajo demanda, según el caso:**
-- Dudas de color o grises → `design/tokens.md`.
-- Qué está prohibido → `design/anti-patterns.md`.
-- Movimiento → `design/animations.md` (7 patrones, fichas `--k-dur-*` / `--k-ease-*`).
-- Tipografía → `design/typography.md`.
-- Qué reutilizar → `design/components.md`.
-- El caso no está resuelto por el kit → `design/references.md` (Anduril, Saronic, Mach, Hadrian).
+- Dudas de color o grises → `.design-system/design/tokens.md`.
+- Qué está prohibido → `.design-system/design/anti-patterns.md`.
+- Movimiento → `.design-system/design/animations.md` (7 patrones, fichas `--k-dur-*` / `--k-ease-*`).
+- Tipografía → `.design-system/design/typography.md`.
+- Qué reutilizar → `.design-system/design/components.md`.
+- El caso no está resuelto por el kit → `.design-system/design/references.md` (Anduril, Saronic, Mach, Hadrian).
 
 ## Flujo (3 pasos)
 
@@ -56,9 +59,9 @@ parecida: el home y `/contacto` son las más completas. Si ninguna se parece, us
 
 Elige una etiqueta contextual para cada sección.
 
-**2. Propuesta (condicional).** Si el cambio abarca más de una sección o introduce un patrón nuevo, escribe al
-usuario un plan breve y espera confirmación: ≤150 palabras con diagnóstico, estructura, copy propuesto,
-movimiento y ≤2 preguntas bloqueantes. Si el cambio es puntual y usa un patrón existente, implementa directo.
+**2. Decidir.** Construye la recomendada y déjala en la lista final, con su razón en una línea, para que el usuario
+la apruebe o la cambie. Pregunta antes solo si cambia una pieza del kit, si hace falta una dependencia npm, si falta un
+archivo del design system, o si lo pedido contradice `anti-patterns.md` (cita la regla y propón la alternativa).
 
 **3. Implementar + auditar.** Arma con las piezas del kit; no dupliques su CSS. El movimiento sale solo de los
 7 patrones con sus fichas. Todo color sale de `@theme` o de las fichas de grises. Ejecuta la checklist, corre
@@ -86,7 +89,7 @@ movimiento y ≤2 preguntas bloqueantes. Si el cambio es puntual y usa un patró
 
 - Inventar tokens, hex, fonts, escalas, duraciones o curvas fuera de `@theme`, de las fichas y de `DESIGN.md`.
 - Duplicar CSS de `.btn-kronos-*`, `.kronos-meta*`, `.kronos-blueprint` o de las clases `k-*`.
-- Animar fuera de los 7 patrones de `design/animations.md`.
+- Animar fuera de los 7 patrones de `.design-system/design/animations.md`.
 - Tocar copy de negocio (textos, datos, imágenes del cliente).
 - Añadir dependencias npm sin aprobación del usuario.
 
@@ -101,7 +104,7 @@ movimiento y ≤2 preguntas bloqueantes. Si el cambio es puntual y usa un patró
 
 ## Lo que NO hace este skill
 
-- Crear estéticas nuevas desde cero (usar `frontend-design`).
+- Crear estéticas nuevas desde cero.
 - Redefinir el sistema: editar `DESIGN.md` o `ESTANDAR.md` es un proceso separado y explícito.
 - Escribir copy de negocio: los textos del cliente los define el usuario.
 
